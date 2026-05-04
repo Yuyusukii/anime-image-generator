@@ -2,22 +2,50 @@
 
 A local web interface for generating anime-style images with AUTOMATIC1111, Pony Diffusion V6 XL, SDXL-compatible LoRAs, Hi-Res Fix, and optional tiled generation for low-VRAM machines.
 
-This project is designed to run locally. It does not include checkpoints, LoRAs, generated images, or other large Stable Diffusion assets in the repository.
+This repository contains the website and backend code only. It does not include Stable Diffusion checkpoints, LoRA files, generated images, personal configuration files, or AUTOMATIC1111 itself.
+
+## What You Get In This Repository
+
+- React/Vite frontend
+- Node.js/Express backend
+- Character system powered by `characters.json`
+- Local LoRA detection
+- Prompt builder for Pony/SDXL LoRAs
+- Low-VRAM generation pipeline with Hi-Res Fix
+- Optional Ultra Light Mode for Tiled Diffusion
+- Local image history support
+- Example configuration files
+
+## What Is Not Included
+
+The following files are intentionally not included because they are large, machine-specific, generated locally, or sensitive:
+
+| Missing item | Why it is not included | What you need to do |
+| --- | --- | --- |
+| `ponyDiffusionV6XL.safetensors` | Large checkpoint file | Download it yourself and place it in `models/Stable-diffusion/` |
+| LoRA files | Large character model files | Place your LoRAs in `LoRas/` |
+| AUTOMATIC1111 WebUI | External Stable Diffusion app | Install it separately and run it with `--api` |
+| `config/app.config.json` | Local machine paths/settings | Create it from `config/app.config.example.json` or let the app generate it |
+| `.env` | Local environment settings | Create it from `.env.example` |
+| `outputs/` images | Generated content | Generated automatically while using the app |
+| `data/` history files | Local app history | Generated automatically while using the app |
+| `node_modules/` | Installed dependencies | Created by `npm install` |
 
 ## Features
 
 - Modern three-panel image generation dashboard
-- React/Vite frontend with a polished dark UI
-- Node.js/Express backend for AUTOMATIC1111 API integration
-- Pony Diffusion V6 XL enforced as the default checkpoint
-- Local character library powered by `characters.json`
+- Character cards with preview image, LoRA status, and weight slider
 - One active LoRA per generation
-- Automatic prompt assembly with trigger words, character tags, and quality tags
+- Automatic prompt assembly with LoRA, trigger word, character tags, and quality tags
 - Editable positive and negative prompts
-- Low-VRAM generation pipeline with base generation plus Hi-Res Fix
-- Optional Tiled VAE and Tiled Diffusion support through the MultiDiffusion extension
+- Character-specific generation presets
+- Pony Diffusion V6 XL enforced as the default checkpoint
+- Automatic validation of the active AUTOMATIC1111 checkpoint
+- Hi-Res Fix pipeline to avoid direct high-resolution generation
+- Tiled VAE support in Light Mode when the extension is available
+- Tiled Diffusion support in Ultra Light Mode when the extension is available
+- Automatic upscaler validation with safe fallbacks
 - Local generation history
-- Automatic validation of available upscalers from AUTOMATIC1111
 - Clear status messages for missing LoRAs, missing checkpoints, API errors, and long generations
 
 ## Technologies Used
@@ -47,16 +75,55 @@ anime-image-generator/
 
 ## Requirements
 
+- Windows, Linux, or macOS
 - Node.js 20 or newer
 - npm
-- AUTOMATIC1111 Stable Diffusion WebUI running locally with `--api`
-- Pony Diffusion V6 XL checkpoint file:
+- Python 3.10.x for AUTOMATIC1111
+- Git for installing AUTOMATIC1111
+- AUTOMATIC1111 Stable Diffusion WebUI running locally with API enabled
+- Pony Diffusion V6 XL checkpoint
+- Character LoRA files for the characters you want to use
+
+## Quick Start
+
+1. Clone this repository.
+
+```bash
+git clone https://github.com/Yuyusukii/anime-image-generator.git
+cd anime-image-generator
+```
+
+2. Install the website dependencies.
+
+```bash
+npm install
+```
+
+3. Create your local environment file.
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+4. Add the Pony Diffusion V6 XL checkpoint.
+
+Expected default path:
 
 ```text
 models/Stable-diffusion/ponyDiffusionV6XL.safetensors
 ```
 
-- Character LoRA files in:
+If your checkpoint is somewhere else, update the path in the app settings panel or in `config/app.config.json`.
+
+5. Add your LoRA files.
+
+Expected default folder:
 
 ```text
 LoRas/
@@ -69,29 +136,63 @@ LoRas/frieren.safetensors
 LoRas/makima.safetensors
 ```
 
-## Installation
+If a LoRA is missing, the character still appears in the UI, but generation is blocked for that character until the file exists.
+
+6. Start AUTOMATIC1111 with API enabled.
+
+7. Start this app.
 
 ```bash
-npm install
+npm run dev
 ```
 
-Create your local environment file:
+8. Open the website:
 
-```bash
-cp .env.example .env
+```text
+http://127.0.0.1:5173
 ```
 
-On Windows PowerShell:
+## AUTOMATIC1111 Setup
 
-```powershell
-Copy-Item .env.example .env
+This project needs AUTOMATIC1111 running separately. The backend talks to it through the local API.
+
+Recommended default URL:
+
+```text
+http://127.0.0.1:7860
 ```
+
+Start AUTOMATIC1111 with API enabled. A typical `webui-user.bat` configuration looks like this:
+
+```bat
+set COMMANDLINE_ARGS=--api --lora-dir "C:\path\to\anime-image-generator\LoRas"
+```
+
+Then run:
+
+```bat
+webui-user.bat
+```
+
+After it starts, confirm that AUTOMATIC1111 is available at:
+
+```text
+http://127.0.0.1:7860
+```
+
+The app checks the active checkpoint before generation. If Pony Diffusion V6 XL is available but not active, the backend attempts to switch to:
+
+```text
+ponyDiffusionV6XL.safetensors
+```
+
+SDXL Base is not selected automatically by this app.
 
 ## Local Configuration
 
-The app creates `config/app.config.json` automatically on first run. This file is ignored by Git because it contains local machine paths.
+The app creates `config/app.config.json` automatically on first run. This file is ignored by Git because it can contain local machine paths.
 
-You can also start from the example:
+You can also create it manually:
 
 ```bash
 cp config/app.config.example.json config/app.config.json
@@ -103,39 +204,66 @@ On Windows PowerShell:
 Copy-Item config/app.config.example.json config/app.config.json
 ```
 
-Default API URL:
+Default settings:
 
 ```text
-http://127.0.0.1:7860
+AUTOMATIC1111 API: http://127.0.0.1:7860
+Backend API:       http://127.0.0.1:8787
+Frontend:          http://127.0.0.1:5173
+Checkpoint path:   models/Stable-diffusion/ponyDiffusionV6XL.safetensors
+LoRA folder:       LoRas
+Outputs folder:    outputs
 ```
 
-Default backend URL:
+## Character And LoRA Setup
+
+Characters are defined in `characters.json`.
+
+Each character includes:
+
+- Display name
+- Preview image
+- Expected LoRA filename
+- Default LoRA weight
+- Trigger word
+- Automatic tags
+- Negative prompt
+- Recommended generation settings
+
+The default characters are:
+
+| Character | Required LoRA file | Default weight | Trigger word |
+| --- | --- | --- | --- |
+| Frieren | `LoRas/frieren.safetensors` | `0.85` | `frieren` |
+| Makima | `LoRas/makima.safetensors` | `0.9` | `makima` |
+
+The app does not download LoRAs automatically. You must provide the files yourself.
+
+Final prompt format:
 
 ```text
-http://127.0.0.1:8787
+<lora:lora_file_name_without_extension:weight>, trigger, character tags, quality tags, user prompt
 ```
 
-Default frontend URL:
+Example:
 
 ```text
-http://127.0.0.1:5173
+<lora:frieren:0.85>, frieren, white hair, elf ears, green eyes, masterpiece, best quality, high detail, forest background
 ```
 
-## AUTOMATIC1111 Setup
+## Generation Modes
 
-Start AUTOMATIC1111 with API enabled. A typical `webui-user.bat` setup looks like:
+The app avoids heavy direct high-resolution generation by default.
 
-```bat
-set COMMANDLINE_ARGS=--api --lora-dir "C:\path\to\anime-image-generator\LoRas"
-```
+| Mode | Behavior | Best for |
+| --- | --- | --- |
+| Normal | Standard generation parameters | Faster tests or lower target resolution |
+| Light | Base generation plus Hi-Res Fix | Recommended default |
+| Ultra Light | Tiled Diffusion plus Tiled VAE when available | Low-VRAM GPUs |
 
-Place Pony Diffusion V6 XL in the Stable Diffusion model folder configured by this project, or update the model path in the app settings panel.
+Light Mode uses a lower-cost base generation and then refines with Hi-Res Fix.
 
-Recommended checkpoint filename:
-
-```text
-ponyDiffusionV6XL.safetensors
-```
+Ultra Light Mode requires the MultiDiffusion extension for AUTOMATIC1111. If the extension is missing, the UI disables Ultra Light Mode and shows a warning.
 
 ## Optional Tiled Generation
 
@@ -145,7 +273,15 @@ For low-VRAM systems, install the MultiDiffusion extension for AUTOMATIC1111:
 https://github.com/pkuliyi2015/multidiffusion-upscaler-for-automatic1111
 ```
 
-After restarting AUTOMATIC1111, the app detects:
+Install it inside:
+
+```text
+stable-diffusion-webui/extensions/multidiffusion-upscaler-for-automatic1111
+```
+
+Restart AUTOMATIC1111 after installation.
+
+After restarting, the app detects:
 
 - Tiled VAE: used in Light Mode when available
 - Tiled Diffusion: used only in Ultra Light Mode
@@ -176,6 +312,12 @@ Create a production frontend build:
 npm run build
 ```
 
+Preview the production build:
+
+```bash
+npm run preview
+```
+
 ## Environment Variables
 
 Create `.env` from `.env.example`.
@@ -183,6 +325,41 @@ Create `.env` from `.env.example`.
 ```text
 PORT=8787
 ```
+
+## First Generation Checklist
+
+Before clicking Generate, make sure:
+
+- AUTOMATIC1111 is open at `http://127.0.0.1:7860`
+- AUTOMATIC1111 was started with `--api`
+- Pony Diffusion V6 XL exists at the configured model path
+- The selected character LoRA exists in `LoRas/`
+- The backend is running at `http://127.0.0.1:8787`
+- The frontend is open at `http://127.0.0.1:5173`
+
+If generation fails, check the message shown in the UI and the backend terminal logs.
+
+## Common Problems
+
+### The site says the LoRA is missing
+
+Put the required `.safetensors` file in `LoRas/` or update the LoRA folder path in the app settings.
+
+### The site cannot connect to Stable Diffusion
+
+Start AUTOMATIC1111 and make sure it is running with `--api` at `http://127.0.0.1:7860`.
+
+### Pony Diffusion is not found
+
+Place `ponyDiffusionV6XL.safetensors` in `models/Stable-diffusion/` or update the configured model path.
+
+### Ultra Light Mode is disabled
+
+Install the MultiDiffusion extension in AUTOMATIC1111 and restart the WebUI.
+
+### Hi-Res Fix fails because of an upscaler
+
+The backend asks AUTOMATIC1111 for available upscalers before generation. If the configured upscaler does not exist, it falls back to a safe option such as `Latent`.
 
 ## Screenshots
 
@@ -193,22 +370,27 @@ docs/screenshots/dashboard.png
 docs/screenshots/generation-history.png
 ```
 
-## Notes About Large Files
+## Files Ignored By Git
 
-The following files are intentionally ignored by Git:
+The following paths are ignored intentionally:
 
 - `node_modules/`
 - `frontend/dist/`
 - `.env`
+- `.env.local`
+- `.env.*.local`
 - `config/app.config.json`
 - `LoRas/*`
 - `models/**/*.safetensors`
 - `models/**/*.ckpt`
 - `models/**/*.pt`
 - `models/**/*.pth`
+- `models/**/*.bin`
+- `models/**/*.onnx`
 - `outputs/*`
 - `data/*`
 - `logs/`
+- `*.log`
 
 This keeps the repository small, safe, and easy to clone.
 
