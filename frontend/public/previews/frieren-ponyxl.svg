@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Frieren PonyXL preview">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d7f0e4"/>
+      <stop offset="1" stop-color="#3a7891"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#fbfbf2"/>
+      <stop offset="1" stop-color="#b8d2cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <path d="M244 392l-160-64 150-56z" fill="#f0c2aa"/>
+  <path d="M656 392l160-64-150-56z" fill="#f0c2aa"/>
+  <circle cx="450" cy="380" r="205" fill="#f0c6ab"/>
+  <path d="M222 420c8-192 91-296 228-310 138 14 221 118 228 310-68-93-144-145-228-154-84 9-160 61-228 154z" fill="url(#hair)"/>
+  <path d="M233 388c-66 187-38 348 85 480h264c122-131 151-292 85-480-54 112-127 170-217 174-90-4-163-62-217-174z" fill="#dcefe9"/>
+  <path d="M336 688c48 37 85 56 114 56 29 0 66-19 114-56l47 180H289z" fill="#314d47"/>
+  <ellipse cx="372" cy="439" rx="30" ry="22" fill="#69ba71"/>
+  <ellipse cx="528" cy="439" rx="30" ry="22" fill="#69ba71"/>
+  <circle cx="372" cy="439" r="9" fill="#25342b"/>
+  <circle cx="528" cy="439" r="9" fill="#25342b"/>
+  <path d="M394 562c38 20 75 20 112 0" fill="none" stroke="#8c5a53" stroke-width="12" stroke-linecap="round"/>
+  <path d="M300 130c-43 104-37 215 18 333" fill="none" stroke="#edf4ef" stroke-width="48" stroke-linecap="round"/>
+  <path d="M600 130c43 104 37 215-18 333" fill="none" stroke="#d2e2df" stroke-width="48" stroke-linecap="round"/>
+</svg>

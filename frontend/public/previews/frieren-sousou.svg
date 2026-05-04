@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Frieren Sousou preview">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e7f5ef"/>
+      <stop offset="1" stop-color="#5b7bd5"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c4ccd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <path d="M244 388l-158-58 149-60z" fill="#efc6ae"/>
+  <path d="M656 388l158-58-149-60z" fill="#efc6ae"/>
+  <circle cx="450" cy="374" r="204" fill="#f2ccb5"/>
+  <path d="M218 409c15-202 99-306 232-306 135 0 219 104 232 306-74-83-151-127-232-132-81 5-158 49-232 132z" fill="url(#hair)"/>
+  <path d="M234 378c-58 182-29 344 87 490h258c117-146 146-308 87-490-52 116-125 178-216 184-91-6-163-68-216-184z" fill="#edf4f0"/>
+  <path d="M307 702c61 35 108 52 143 52 36 0 83-17 143-52l34 166H273z" fill="#26464d"/>
+  <ellipse cx="373" cy="438" rx="30" ry="22" fill="#64b978"/>
+  <ellipse cx="527" cy="438" rx="30" ry="22" fill="#64b978"/>
+  <circle cx="373" cy="438" r="9" fill="#233629"/>
+  <circle cx="527" cy="438" r="9" fill="#233629"/>
+  <path d="M395 560c36 20 73 20 110 0" fill="none" stroke="#8f5b55" stroke-width="12" stroke-linecap="round"/>
+  <path d="M314 122c-60 97-71 207-34 330" fill="none" stroke="#f7fbf7" stroke-width="46" stroke-linecap="round"/>
+  <path d="M586 122c60 97 71 207 34 330" fill="none" stroke="#d8e0e5" stroke-width="46" stroke-linecap="round"/>
+</svg>

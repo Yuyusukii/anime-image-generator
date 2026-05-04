@@ -1,0 +1,59 @@
+{
+  "lora_base_path": "LoRas",
+  "characters": [
+    {
+      "id": "frieren",
+      "name": "Frieren",
+      "preview": "https://image-b2.civitai.com/file/civitai-media-cache/eae2de6b-6a48-4c49-bdae-bf60e3d2f2a2/450x%3Cauto%3E_so",
+      "file_name": "frieren.safetensors",
+      "weight": {
+        "min": 0.8,
+        "max": 0.9,
+        "default": 0.85
+      },
+      "trigger_word": "frieren",
+      "tags": [
+        "frieren",
+        "white hair",
+        "elf ears",
+        "green eyes"
+      ],
+      "negative_prompt": "score_6, score_5, score_4, censored, 3d, monochrome",
+      "generation": {
+        "steps": 28,
+        "sampler": "DPM++ 2M SDE GPU",
+        "scheduler": "Karras",
+        "cfgScale": 5,
+        "clipSkip": 2
+      }
+    },
+    {
+      "id": "makima",
+      "name": "Makima",
+      "preview": "https://image-b2.civitai.com/file/civitai-media-cache/a80e3aae-6766-4ce5-b9d5-1901cff60793/450x%3Cauto%3E_so",
+      "file_name": "makima.safetensors",
+      "weight": {
+        "min": 0.8,
+        "max": 1.0,
+        "default": 0.9
+      },
+      "trigger_word": "makima",
+      "tags": [
+        "makima",
+        "1girl",
+        "sidelocks",
+        "red hair",
+        "yellow eyes"
+      ],
+      "negative_prompt": "low quality, bad anatomy, worst quality, blurry, deformed, extra fingers",
+      "generation": {
+        "steps": 28,
+        "sampler": "Euler a",
+        "scheduler": "Automatic",
+        "cfgScale": 5,
+        "clipSkip": 2,
+        "hiresUpscaler": "Lanczos"
+      }
+    }
+  ]
+}

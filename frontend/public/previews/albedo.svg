@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Albedo preview">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e6e8ff"/>
+      <stop offset="1" stop-color="#2f2a4a"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#232130"/>
+      <stop offset="1" stop-color="#0d0d13"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <path d="M232 282c-28-132 57-191 160-128 16 10 31 21 46 35-73 8-142 39-206 93z" fill="#e7dac4"/>
+  <path d="M668 282c28-132-57-191-160-128-16 10-31 21-46 35 73 8 142 39 206 93z" fill="#e7dac4"/>
+  <circle cx="450" cy="380" r="214" fill="#efd1b8"/>
+  <path d="M220 404c13-177 105-285 230-285 134 0 223 105 231 286-84-82-161-122-231-119-78 3-153 42-230 118z" fill="url(#hair)"/>
+  <path d="M232 382c-64 176-45 338 60 486h316c107-147 128-309 63-486-48 117-122 178-221 182-98-4-171-65-218-182z" fill="#111119"/>
+  <path d="M286 704c73-51 129-74 168-70 40-4 94 19 161 70l37 164H249z" fill="#f5f2ea"/>
+  <ellipse cx="371" cy="438" rx="31" ry="21" fill="#f2c766"/>
+  <ellipse cx="530" cy="438" rx="31" ry="21" fill="#f2c766"/>
+  <circle cx="371" cy="438" r="9" fill="#211f22"/>
+  <circle cx="530" cy="438" r="9" fill="#211f22"/>
+  <path d="M392 565c39 22 79 22 119 0" fill="none" stroke="#7f454b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M305 154c-71 58-86 127-45 206" fill="none" stroke="#d7c6a8" stroke-width="34" stroke-linecap="round"/>
+  <path d="M595 154c71 58 86 127 45 206" fill="none" stroke="#d7c6a8" stroke-width="34" stroke-linecap="round"/>
+</svg>

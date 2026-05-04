@@ -1,0 +1,24 @@
+{
+  "stableDiffusionApiUrl": "http://127.0.0.1:7860",
+  "modelPath": "models/Stable-diffusion/ponyDiffusionV6XL.safetensors",
+  "loraDirectory": "LoRas",
+  "outputDirectory": "outputs",
+  "defaultNegativePrompt": "low quality, worst quality, blurry, bad anatomy, extra fingers, watermark, text",
+  "generation": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 28,
+    "cfgScale": 7,
+    "sampler": "DPM++ 2M Karras",
+    "scheduler": "Karras",
+    "clipSkip": 2,
+    "seed": -1,
+    "pipelineMode": "light",
+    "hiresScale": 2,
+    "denoisingStrength": 0.38,
+    "hiresSteps": 12,
+    "hiresUpscaler": "Latent",
+    "ultraTileSize": 512,
+    "ultraTileOverlap": 64
+  }
+}
